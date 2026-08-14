@@ -14,7 +14,7 @@ func main() {
 	// Fill a block with whole copies of the line so every syscall stays
 	// line-aligned.
 	copysize := len(line)
-	bufsiz := 64 * 1024
+	bufsiz := defaultBufSize
 	if copysize > bufsiz {
 		bufsiz = copysize
 	}

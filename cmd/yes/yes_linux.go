@@ -9,6 +9,8 @@ import (
 
 const fSetPipeSz = 1031 // F_SETPIPE_SZ
 
+const defaultBufSize = 64 * 1024
+
 // alloc returns page-aligned memory outside the Go heap, as vmsplice below
 // wants.
 func alloc(n int) []byte {

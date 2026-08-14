@@ -24,6 +24,11 @@ $ ./yes | dd of=/dev/null bs=1M count=10240 iflag=fullblock
 Measured on Linux (WSL2). Numbers vary by kernel and machine. On non-Linux
 platforms (or when stdout is not a pipe) it falls back to plain `write(2)`.
 
+Windows has no vmsplice equivalent, so the only lever there is the block size:
+256 KiB instead of the 64 KiB default gives about 1.7x (5.2 -> 8.8 GB/s piped
+between two processes on the same machine), which lands near GNU yes on WSL2 but
+still roughly 2x behind the vmsplice path.
+
 ## License
 
 MIT
